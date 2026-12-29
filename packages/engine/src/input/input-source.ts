@@ -31,7 +31,8 @@ export class HeldControls {
   }
 
   endSample(): void {
-    this.#tapped.clear();
+    // Clearing a Set allocates even when it is empty, and this runs every step.
+    if (this.#tapped.size > 0) this.#tapped.clear();
   }
 
   reset(): void {
