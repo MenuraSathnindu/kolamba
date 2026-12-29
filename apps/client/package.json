@@ -1,0 +1,25 @@
+{
+  "name": "@kolamba/client",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@kolamba/engine": "workspace:*",
+    "@kolamba/shared": "workspace:*",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/three": "0.188.0",
+    "typescript": "catalog:",
+    "vite": "^8.4.6"
+  }
+}

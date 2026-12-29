@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  # Held on 6.0.x: typescript-eslint does not support TypeScript 7 yet.
+  typescript: 6.0.3
