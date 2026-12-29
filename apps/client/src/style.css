@@ -3,25 +3,106 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  color: #fff;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 #game {
   display: block;
   width: 100%;
   height: 100%;
+  /* Dragging turns the camera instead of scrolling or zooming the page. */
+  touch-action: none;
 }
 
-#hud {
+#message {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 70%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#debug-overlay {
   position: fixed;
   top: 12px;
   left: 12px;
-  padding: 6px 10px;
+  margin: 0;
+  padding: 8px 12px;
   border-radius: 4px;
-  background: rgb(0 0 0 / 60%);
-  color: #fff;
+  background: rgb(0 0 0 / 70%);
   font:
-    13px/1.4 ui-monospace,
+    12px/1.4 ui-monospace,
     Consolas,
     monospace;
   pointer-events: none;
+}
+
+#touch-stick {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: calc(24px + env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  border: 2px solid rgb(255 255 255 / 50%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 25%);
+  touch-action: none;
+}
+
+#touch-knob {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 70%);
+  pointer-events: none;
+}
+
+#touch-buttons {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 12px;
+}
+
+#touch-controls button {
+  min-width: 68px;
+  height: 68px;
+  border: 2px solid rgb(255 255 255 / 50%);
+  border-radius: 34px;
+  background: rgb(0 0 0 / 35%);
+  color: inherit;
+  font: inherit;
+  touch-action: none;
+}
+
+#touch-controls button:active {
+  background: rgb(255 255 255 / 35%);
+}
+
+#touch-controls #touch-pause {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(24px + env(safe-area-inset-right));
+  height: 44px;
 }

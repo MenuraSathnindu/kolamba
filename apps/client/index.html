@@ -2,16 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>Kolamba</title>
   </head>
   <body>
     <canvas id="game"></canvas>
-    <div id="hud">
-      <div id="fps" data-testid="fps">-- fps</div>
-      <div id="status">Starting…</div>
+
+    <div id="touch-controls" hidden>
+      <div id="touch-stick" data-testid="touch-stick"><div id="touch-knob"></div></div>
+      <div id="touch-buttons">
+        <button type="button" data-touch="interact">Interact</button>
+        <button type="button" data-touch="sprint">Sprint</button>
+        <button type="button" data-touch="jump">Jump</button>
+      </div>
+      <button type="button" id="touch-pause" data-touch="pause">Pause</button>
     </div>
+
+    <div id="message" data-testid="message" role="status">Starting…</div>
+    <pre id="debug-overlay" data-testid="debug-overlay" hidden></pre>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
