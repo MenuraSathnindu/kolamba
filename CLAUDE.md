@@ -15,6 +15,7 @@ Kolamba is a browser-based open-world game set in a fictionalised Colombo, Sri L
 - `art-source` – source art, tracked by Git LFS
 - `docs/decisions` – architecture decision records
 - `docs/deploy.md` – Cloudflare Workers hosting, previews and the GitHub ruleset
+- `docs/later.md` – work put off on purpose, grouped by when it is due
 
 `packages/*` export their TypeScript source directly, so they have no build step. Import them as `@kolamba/engine` and `@kolamba/shared`.
 

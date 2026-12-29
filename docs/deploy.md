@@ -112,7 +112,7 @@ The names `checks` and `e2e` are the job names in `ci.yml`. If you rename a job,
 
 A deployment takes a few seconds to reach every Cloudflare location. In that window, a visitor can get the new page from one location and a 404 for its script from another ([version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)). The `/assets/*` rule in `_headers` applies to 404s too, so the browser may keep that 404 for up to a year. The visitor then has to do a hard reload (Ctrl+Shift+R).
 
-`_headers` cannot match on the status code. The fix would be a small Worker script that answers missing files with `Cache-Control: no-store`.
+`_headers` cannot match on the status code. The fix is a small Worker script, planned [before public alpha](later.md#before-public-alpha).
 
 ## Try it locally
 
