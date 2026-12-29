@@ -7,8 +7,8 @@ const baseURL = `http://localhost:${String(PORT)}`;
 export default defineConfig({
   testDir: './e2e',
   forbidOnly: Boolean(process.env['CI']),
-  reporter: 'list',
-  use: { baseURL },
+  reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
+  use: { baseURL, screenshot: 'only-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: `pnpm exec vite --mode e2e --port ${String(PORT)} --strictPort`,
