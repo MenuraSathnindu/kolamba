@@ -1,0 +1,17 @@
+# Response headers for Cloudflare. See docs/deploy.md.
+# When two rules set the same header, Cloudflare joins the values, so Cache-Control must not
+# appear under /*.
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+# Vite puts a content hash in these file names. Never put a file without one in /assets/.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
