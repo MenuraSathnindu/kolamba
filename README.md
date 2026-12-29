@@ -1,6 +1,6 @@
 # Kolamba
 
-Kolamba is an open-world game that runs in the browser, set in a fictionalised Colombo, Sri Lanka. The goal is a dense, explorable city that opens from a link, with nothing to install, and runs smoothly on an ordinary laptop. The project is at the scaffold stage: it renders one test scene and has no game features yet.
+Kolamba is an open-world game that runs in the browser, set in a fictionalised Colombo, Sri Lanka. The goal is a dense, explorable city that opens from a link, with nothing to install, and runs smoothly on an ordinary laptop. The project is at an early stage: you can walk a capsule around a flat plane, and there is no gameplay yet.
 
 ## Setup
 
@@ -19,6 +19,17 @@ pnpm dev
 
 Then open http://localhost:5173.
 
+## Controls
+
+| Action     | Keyboard and mouse                                | Gamepad     | Touch        |
+| ---------- | ------------------------------------------------- | ----------- | ------------ |
+| Move       | WASD                                              | Left stick  | Joystick     |
+| Camera     | Click the game, then move the mouse. Esc lets go. | Right stick | Drag         |
+| Pause      | P or Esc                                          | Start       | Pause button |
+| Debug info | F3, or open the page with `?debug=1`              |             |              |
+
+The other actions (jump, sprint, interact and driving) are mapped, but do nothing yet.
+
 ## Scripts
 
 Run these from the repo root.
@@ -28,16 +39,25 @@ Run these from the repo root.
 | `pnpm dev`       | Start the client dev server              |
 | `pnpm build`     | Build the client into `apps/client/dist` |
 | `pnpm test`      | Run the unit tests (Vitest)              |
-| `pnpm test:e2e`  | Run the browser smoke test (Playwright)  |
+| `pnpm test:e2e`  | Run the browser tests (Playwright)       |
 | `pnpm lint`      | Check the code with ESLint               |
 | `pnpm typecheck` | Check types in every package             |
 | `pnpm format`    | Format every file with Prettier          |
 
-The smoke test saves its screenshot under `apps/client/test-results/`.
+The browser tests save screenshots under `apps/client/test-results/`.
+
+## Hosting
+
+The page has to be cross-origin isolated, so that the physics worker can use `SharedArrayBuffer`. The dev and preview servers already send the headers for this. A production host has to send them as well, over HTTPS:
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
 
 ## Known limitations
 
-Headless browser tests may run on the WebGL 2 fallback, so a passing smoke test does not prove that WebGPU works. Check WebGPU manually in a real browser: run `pnpm dev` and look at the label in the top-left corner, which names the active backend. The smoke test also prints the backend it used.
+Headless browser tests may run on the WebGL 2 fallback, so passing tests do not prove that WebGPU works. Check WebGPU manually in a real browser: run `pnpm dev`, press F3 and look at the Renderer line. The tests also print the backend they used.
 
 ## Licence
 
