@@ -14,6 +14,8 @@ Kolamba is a browser-based open-world game set in a fictionalised Colombo, Sri L
 - `tools/osm`, `tools/assets` – map data and asset pipeline tools (empty)
 - `art-source` – source art, tracked by Git LFS
 - `docs/decisions` – architecture decision records
+- `docs/deploy.md` – Cloudflare Workers hosting, previews and the GitHub ruleset
+- `docs/later.md` – work put off on purpose, grouped by when it is due
 
 `packages/*` export their TypeScript source directly, so they have no build step. Import them as `@kolamba/engine` and `@kolamba/shared`.
 
@@ -35,6 +37,12 @@ TypeScript is held on 6.0.x because typescript-eslint does not support 7 yet. Th
 - `pnpm lint` – ESLint
 - `pnpm typecheck` – type check every package
 - `pnpm format` – Prettier
+
+## CI and hosting
+
+- `.github/workflows/ci.yml` runs two jobs, `checks` and `e2e`. The ruleset on `main` requires them by name.
+- Cloudflare Workers builds and deploys each push, configured by `wrangler.jsonc`. Production headers are in `apps/client/public/_headers`; keep them in step with `vite.config.ts`.
+- Only files with a content hash in their name go in `/assets/`, because browsers cache them for a year.
 
 ## Debugging
 

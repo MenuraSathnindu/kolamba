@@ -1,0 +1,54 @@
+name: Bug
+description: Report something that does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Press F3 in the game to see the FPS and the renderer.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the game
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Add a screenshot and any errors from the browser console if you can.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 150
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Model, operating system, and graphics card if you know it.
+      placeholder: ThinkPad T14, Windows 11, Intel Iris Xe
+    validations:
+      required: true
+  - type: input
+    id: fps
+    attributes:
+      label: FPS
+      placeholder: '60'
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Renderer backend
+      options:
+        - WebGPU
+        - WebGL 2
+        - The game did not start
+        - Not sure
+    validations:
+      required: true

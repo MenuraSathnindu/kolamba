@@ -1,5 +1,7 @@
 # Kolamba
 
+[![CI](https://github.com/MenuraSathnindu/kolamba/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/MenuraSathnindu/kolamba/actions/workflows/ci.yml)
+
 Kolamba is an open-world game that runs in the browser, set in a fictionalised Colombo, Sri Lanka. The goal is a dense, explorable city that opens from a link, with nothing to install, and runs smoothly on an ordinary laptop. The project is at an early stage: you can walk a capsule around a flat plane, and there is no gameplay yet.
 
 ## Setup
@@ -48,12 +50,9 @@ The browser tests save screenshots under `apps/client/test-results/`.
 
 ## Hosting
 
-The page has to be cross-origin isolated, so that the physics worker can use `SharedArrayBuffer`. The dev and preview servers already send the headers for this. A production host has to send them as well, over HTTPS:
+The page has to be cross-origin isolated, so that the physics worker can use `SharedArrayBuffer`. The dev and preview servers already send the headers for this. In production they come from `apps/client/public/_headers`.
 
-```
-Cross-Origin-Opener-Policy: same-origin
-Cross-Origin-Embedder-Policy: require-corp
-```
+The game is hosted on Cloudflare Workers, which builds and deploys each push. [docs/deploy.md](docs/deploy.md) covers the setup, branch previews and requiring CI on `main`.
 
 ## Known limitations
 

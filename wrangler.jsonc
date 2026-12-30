@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Has to match the Worker's name in the Cloudflare dashboard.
+  "name": "kolamba",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./apps/client/dist",
+    "not_found_handling": "404-page",
+  },
+  // Wrangler needs this block to build branch previews, even while it is empty.
+  "previews": {},
+}
